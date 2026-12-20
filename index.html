@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081d1b">
+<title>Falakku</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header><div class="bis" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><div class="orn"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 6.4L21 4.5l-2.9 6.4L23 12l-4.9 1.1 2.9 6.4-6.4-2.9L12 23l-2.6-6.4L3 19.5l2.9-6.4L1 12l4.9-1.1L3 4.5l6.4 2.9z"/></svg><i></i></div><h1 id="appName">Falakku</h1><p id="loc">Mencari lokasi…</p></header>
+<main>
+<section id="utm" class="on"><div class="card"><div class="avatar"><img src="assets/developer.jpg" alt="Foto pengembang" width="150" height="200"></div><div class="mu">Pengembang</div><div class="dev"><b id="dvN"></b><a class="wa" id="dvW" href="#" target="_blank" rel="noopener"></a></div></div>
+<div class="card"><div class="big ac" id="uHij" style="font-size:1.7rem">-</div><div class="mu" id="uTgl">-</div><div class="mu" id="uWet">-</div>
+<div class="hr" style="margin-top:10px"><span>Jam aktif</span><span class="ac" id="uJam">-</span></div><div class="hr"><span>Salat berikutnya</span><span class="ac" id="uSal">-</span></div><div class="hr"><span>Manzilah bulan</span><span class="ac" id="uMnz">-</span></div><div class="mu" id="uFase" style="padding:6px"></div><div class="row" style="margin-top:12px"><button data-go="jam">Lihat Jam Planet</button><button data-go="bln">Lihat Manzilah</button></div></div>
+<h3>Menu</h3><div class="menu" id="uMenu"></div><h3>Segera hadir</h3><div class="chips" id="uSegera"></div>
+<div class="card" style="margin-top:16px;text-align:center"><div class="mu">Bantu pengembangan aplikasi</div><button class="pri" id="uDon" style="margin-top:8px">Dukung pengembang</button></div></section>
+<section id="hkm"><div class="card"><div class="mu">Hikmah hari</div><div class="big ac" id="kNm">-</div><div class="bigar" id="kAr" style="font-size:2.2rem">-</div><div class="mu" id="kNs">-</div></div>
+<div class="card"><label class="mu" for="kDay">Pilih hari</label><select id="kDay"></select><div class="row" style="margin-top:14px"><button id="kRs">Ringkas</button><button id="kDt">Detail</button></div></div>
+<div class="card" id="kBody"></div><button id="kCp">Salin hasil</button></section>
+<section id="bln"><div class="card"><div class="mu" id="bTgl">-</div><div class="bigar" id="bAr">-</div><div class="big ac" id="bNm" style="font-size:1.35rem">-</div><div class="mu" id="bFs">-</div><div class="mu" id="bZd">-</div><button id="bKet" style="margin-top:12px">Keterangan manzilah ini</button></div>
+<div class="card"><label class="mu" for="bDt">Lihat tanggal dan jam lain</label><div class="row"><input type="datetime-local" id="bDt"><button id="bNow">Sekarang</button></div></div>
+<h3>28 manzilah</h3><div id="bList"></div></section>
+<section id="jam">
+  <div class="card"><div class="mu">Jam planet sekarang</div><div class="big ac" id="jNow">-</div><div class="mu" id="jSub">-</div></div>
+  <div class="card"><div class="mu" id="jDay">-</div><div class="mu">Ketuk salah satu jam untuk melihat keterangannya.</div><h3>Siang</h3><div id="jSiang"></div><h3>Malam</h3><div id="jMalam"></div></div>
+</section>
+<section id="hij">
+  <div class="card"><div class="mu">Hari ini</div><div class="big ac" id="hNow">-</div><div class="mu" id="hMas">-</div></div>
+  <div class="card"><label class="mu" for="hTgl">Cek tanggal Masehi</label><input type="date" id="hTgl"><div class="big" id="hRes" style="margin-top:12px;font-size:1.5rem">-</div></div>
+<div class="card"><label class="mu" for="hKor">Koreksi hari hijriah (samakan dengan kalender resmi)</label><select id="hKor"><option value="-2">-2 hari</option><option value="-1">-1 hari</option><option value="0">0 (tanpa koreksi)</option><option value="1">+1 hari</option><option value="2">+2 hari</option></select></div>
+</section>
+<section id="kib">
+  <div class="card" style="text-align:center"><div class="mu">Arah kiblat dari lokasi kamu</div><div class="big ac" id="kDeg">-</div>
+  <div id="comp"><div id="ndl"></div><div id="dot"></div></div>
+  <button class="pri" id="kBtn">Aktifkan kompas</button><p class="mu" id="kInfo">Tanpa kompas, arahkan ke derajat di atas dari utara.</p></div>
+</section>
+<section id="tsb">
+  <div class="card" style="text-align:center"><div class="mu">Dzikir</div>
+  <button id="tas" aria-label="Tambah hitungan">0</button>
+  <div class="row"><div><label class="mu" for="tTgt">Target</label><input id="tTgt" type="number" min="0" value="33"></div><button id="tRst">Reset</button></div>
+  <p class="mu" id="tInfo">Total semua sesi: 0</p></div>
+</section>
+<section id="abj">
+  <div class="card"><label class="mu" for="aIn">Tulis teks Arab</label><textarea id="aIn" placeholder="مثال: محمد"></textarea>
+  <div class="big ac" id="aTot" style="margin-top:10px">0</div><div class="mu" id="aUn">Unsur: -</div><div class="mu" id="aDet"></div></div>
+  <p class="mu">Memakai nilai abjad jummal kabir standar. Unsur dihitung dari sisa bagi 4 (tradisi: 1 api, 2 tanah, 3 udara, 0 air). Hasil ini hitungan tradisi, bukan fakta ilmiah.</p>
+</section>
+<section id="sal"><div class="card"><div class="mu">Jadwal salat hari ini</div><div class="big ac" id="sNext">-</div><div id="sTbl" style="margin-top:10px"></div></div>
+<p class="mu">Perkiraan berdasarkan lokasi (Subuh 20 derajat, Isya 18 derajat, Ashar standar Syafi'i, ihtiyati 2 menit). Bisa selisih beberapa menit dari jadwal resmi setempat.</p></section>
+<section id="wet"><div class="card"><label class="mu" for="wDt">Tanggal lahir atau tanggal lain</label><input type="date" id="wDt"><div class="big ac" id="wRes" style="margin-top:12px">-</div><div class="mu" id="wDet"></div></div></section>
+<section id="zod"><div class="card"><label class="mu" for="zA">Tanggal lahir orang pertama</label><input type="date" id="zA"><div class="big ac" id="zAr" style="margin:8px 0">-</div>
+<label class="mu" for="zB">Tanggal lahir orang kedua (opsional)</label><input type="date" id="zB"><div class="big" id="zBr" style="margin:8px 0">-</div><div class="hr"><span id="zCmp">-</span></div></div>
+<p class="mu">Unsur dan kecocokan di sini ringkasan tradisi astrologi, untuk hiburan dan refleksi, bukan ramalan pasti.</p></section>
+</main>
+<nav id="nav">
+<button data-t="utm" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Utama</button><button data-t="jam"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Jam Planet</button><button data-t="bln"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>Bulan</button><button data-t="hkm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Hikmah</button><button data-t="hij"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Hijriah</button><button data-t="kib"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 5l3 7-3 7-3-7z"/></svg>Kiblat</button><button data-t="tsb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-width="3" stroke-dasharray="1 3.4"/></svg>Tasbih</button><button data-t="abj"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="18" text-anchor="middle" font-size="17" fill="currentColor" stroke="none" font-family="serif">ع</text></svg>Abjad</button><button data-t="sal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6a7 7 0 0 1 14 0v6z"/><path d="M12 3v3"/></svg>Salat</button><button data-t="wet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Weton</button><button data-t="zod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 5 5-2-2 5 5 2-5 2 2 5-5-2-2 5-2-5-5 2 2-5-5-2 5-2-2-5 5 2z"/></svg>Zodiak</button>
+</nav>
+<div class="ov" id="ovMz"><div class="card"><h3 id="mzT" style="margin-top:0"></h3><div class="mu" id="mzS"></div><div id="mzB" style="margin:8px 0 14px"></div><button id="ovMzX">Tutup</button></div></div>
+<div class="ov" id="ovJam"><div class="card"><h3 id="jmT" style="margin-top:0"></h3><div class="mu" id="jmS"></div><div id="jmB" style="margin:8px 0 14px"></div><button id="ovJX">Tutup</button></div></div>
+<div class="ov" id="ov"><div class="card"><h3 style="margin-top:0">Dukung pengembang</h3><div class="mu">Terima kasih atas dukungan Anda.</div><div id="dnList" style="margin:10px 0"></div><button id="ovX">Tutup</button></div></div>
+<script src="java/config.js"></script>
+<script src="java/script.js"></script>
+<script src="java/manzilah-data.js"></script>
+<script src="java/hikmah-data.js"></script>
+<script src="java/app.js"></script>
+</body>
+</html>
